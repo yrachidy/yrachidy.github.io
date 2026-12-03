@@ -1,0 +1,47 @@
+- title: "Strategic Deflection: Defending LLMs from Logit Manipulation"
+  authors:
+    - Yassine Rachidy
+    - Jihad R'baiti
+    - Youssef Hmamouche
+    - Faissal Sehbaoui
+    - Amal El Fallah Seghrouchni
+  type: Journal
+  venue: Computational Linguistics
+  year: 2026
+  selected: true
+  special: true
+  links:
+    - name: Paper
+      url: https://direct.mit.edu/coli/article/doi/10.1162/COLI.a.645/137893
+    - name: Code
+      url: https://github.com/yrachidy/Strategic-Deflection
+  notes:
+    - Presented at EMNLP 2026
+
+- title: Embedding-based Adaptive Rejection Preference Optimization for Low-Resource Machine Translation
+  authors:
+    - Jihad R'baiti
+    - Yassine Rachidy
+    - Youssef Hmamouche
+    - Amal El Fallah Seghrouchni
+  type: Journal
+  venue: Language Resources and Evaluation
+  year: 2026
+  selected: false
+  links:
+    - name: Paper
+      url: https://link.springer.com/article/10.1007/s10579-026-09958-0
+
+- title: Domain Adaptive Document Reranking for Retrieval Augmented Generation
+  authors:
+    - Yassine Rachidy
+    - Youssef Hmamouche
+    - Faissal Sehbaoui
+    - Amal El Fallah Seghrouchni
+  type: Conference
+  venue: International Conference on Tools with Artificial Intelligence (ICTAI)
+  year: 2025
+  selected: false
+  links:
+    - name: Paper
+      url: https://ieeexplore.ieee.org/document/11272725/

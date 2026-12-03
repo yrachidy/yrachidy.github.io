@@ -1,0 +1,22 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+
+<style>
+  .notfound { min-height: calc(100vh - 146px); min-height: calc(100svh - 146px); display: flex; align-items: center; justify-content: center; text-align: center; }
+  .notfound .card { max-width: 420px; }
+  .notfound h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 .5rem; }
+  .notfound p { color: var(--muted); margin: 0 0 1.25rem; }
+  .notfound a { color: var(--accent); }
+</style>
+
+<div class="notfound">
+  <div class="card">
+    <h1>Page not found</h1>
+    <p>The page you are looking for does not exist or has moved.</p>
+    <a href="{{ '/' | relative_url }}">Go to homepage</a>
+  </div>
+</div>

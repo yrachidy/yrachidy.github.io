@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  {%- assign page_title = page.title | default: site.title | escape -%}
+  {%- assign page_description = page.description | default: site.description | strip_html | strip_newlines | escape -%}
+  {%- assign page_image = page.image | default: site.image | absolute_url %}
+
+  <title>{% if page.title %}{{ page.title | escape }} &middot; {% endif %}{{ site.title }}</title>
+
+  <meta name="description" content="{{ page_description }}" />
+  <meta name="author" content="{{ site.author }}" />
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+
+  <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}" />
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  <meta property="og:title" content="{{ page_title }}" />
+  <meta property="og:description" content="{{ page_description }}" />
+  <meta property="og:image" content="{{ page_image }}" />
+  <meta property="og:image:alt" content="{{ site.author }}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ page_title }}" />
+  <meta name="twitter:description" content="{{ page_description }}" />
+
+  <meta name="google-site-verification" content="1zEKqBkE8L6HFAnJ_votE03Ct0GQkd7OJoMEIeeS3Eo" />
+
+  <meta name="theme-color" content="#FCFBF9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}" />
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PF0JL3KE2H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PF0JL3KE2H');
+  </script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="page" id="top">
+
+    {% include nav.html %}
+
+    <main id="content" tabindex="-1">
+      {{ content }}
+    </main>
+
+    {%- if page.url == "/" %}
+    <footer class="site-footer">
+      <span>Last updated {{ site.time | date: "%B %Y" }}</span>
+    </footer>
+    {%- endif %}
+
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+
+      function effective() {
+        var set = root.getAttribute('data-theme');
+        if (set === 'light' || set === 'dark') return set;
+        return media.matches ? 'dark' : 'light';
+      }
+
+      function label() {
+        if (root.hasAttribute('data-theme')) {
+          var bg = effective() === 'dark' ? '#121211' : '#FCFBF9';
+          for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', bg);
+        }
+        btn.setAttribute(
+          'aria-label',
+          effective() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+        );
+      }
+
+      btn.addEventListener('click', function () {
+        var next = effective() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+
+      media.addEventListener('change', label);
+
+      label();
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+---
+
+<h1>Publications</h1>
+
+{%- assign by_year = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+{%- for group in by_year %}
+<section class="section">
+  <h2 class="section-title">{{ group.name }}</h2>
+
+  <ol class="papers">
+    {%- for paper in group.items %}
+    {% include paper.html paper=paper highlight=true %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}

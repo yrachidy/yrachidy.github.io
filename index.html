@@ -1,0 +1,148 @@
+---
+layout: default
+description: Yassine Rachidy is a PhD student at UM6P working on LLM safety, alignment, and mechanistic interpretability.
+---
+
+<header class="hero">
+
+  <h1>Yassine Rachidy</h1>
+
+  <div class="hero-intro">
+
+    <div class="hero-text">
+
+      <p>
+        I am a PhD student at
+        Ai Movement,
+        <a href="https://www.um6p.ma/" target="_blank" rel="noopener">University Mohammed VI Polytechnic (UM6P)</a>,
+        working on LLM safety, alignment, and mechanistic interpretability. I am supervised by
+        <a href="https://scholar.google.com/citations?user=CPwNXK4AAAAJ" target="_blank" rel="noopener">Prof. Amal El Fallah Seghrouchni</a>
+        and <a href="https://scholar.google.com/citations?user=YGCY3YoAAAAJ" target="_blank" rel="noopener">Dr. Youssef Hmamouche</a>,
+        and co-supervised by
+        <a href="https://www.linkedin.com/in/faissal-s-775b74145/" target="_blank" rel="noopener">Faissal Sehbaoui</a> (AgriEdge).
+      </p>
+
+      <p>
+        My work seeks to understand how models behave and why they fail, and to use this
+        understanding to make them more robust and aligned with intended behavior.
+      </p>
+
+    </div>
+
+    <img class="portrait"
+         src="{{ '/assets/profile-380.jpg' | relative_url }}"
+         srcset="{{ '/assets/profile-380.jpg' | relative_url }} 380w, {{ '/assets/profile-570.jpg' | relative_url }} 570w"
+         sizes="(max-width: 640px) 130px, 190px"
+         alt="Yassine Rachidy" width="190" height="212" fetchpriority="high" decoding="async" />
+
+  </div>
+
+  <dl class="hero-links">
+
+    <div class="link-row email-wrap" hidden>
+      <dt>Email</dt>
+      <dd class="email-line">
+        <a class="email" data-u="ydihcar.enissay" data-d="am.p6mu"></a>
+      <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address">
+        <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+        <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+      </button>
+      </dd>
+    </div>
+
+    <div class="link-row">
+      <dt>Profiles</dt>
+      <dd class="link-list">
+        <a href="https://scholar.google.com/citations?user=y8iHpQYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="https://github.com/yrachidy" target="_blank" rel="noopener">GitHub</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="https://huggingface.co/yrachidy" target="_blank" rel="noopener">Hugging Face</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="https://www.linkedin.com/in/yassine-rachidy" target="_blank" rel="noopener">LinkedIn</a>
+      </dd>
+    </div>
+
+  </dl>
+
+  <p class="invitation">
+    If my research connects with your own work, I would be glad to hear from you,
+    whether to exchange ideas or to explore a collaboration. Thank you for reading.
+  </p>
+
+</header>
+
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Selected papers</h2>
+    <a class="section-more" href="{{ '/publications/' | relative_url }}">All<span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+
+  <ol class="papers">
+    {%- assign selected = site.data.publications | where: "selected", true %}
+    {%- for paper in selected %}
+    {% include paper.html paper=paper %}
+    {%- endfor %}
+  </ol>
+</section>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yassine Rachidy",
+    "url": "{{ '/' | absolute_url }}",
+    "image": "{{ '/assets/profile.jpg' | absolute_url }}",
+    "jobTitle": "PhD student",
+    "description": "PhD student at UM6P working on LLM safety, alignment, and mechanistic interpretability.",
+    "knowsAbout": ["LLM safety", "AI alignment", "Mechanistic interpretability", "Large language models"],
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "University Mohammed VI Polytechnic (UM6P)",
+      "url": "https://www.um6p.ma/"
+    },
+    "sameAs": [
+      "https://scholar.google.com/citations?user=y8iHpQYAAAAJ",
+      "https://github.com/yrachidy",
+      "https://huggingface.co/yrachidy",
+      "https://www.linkedin.com/in/yassine-rachidy"
+    ]
+  }
+</script>
+
+<script>
+  (function () {
+    var el = document.querySelector('.email');
+    var flip = function (s) { return s.split('').reverse().join(''); };
+    var address = flip(el.dataset.u) + '@' + flip(el.dataset.d);
+    el.href = 'mailto:' + address;
+    el.textContent = address;
+    el.closest('.email-wrap').hidden = false;
+
+    var btn = document.querySelector('.copy-email');
+    btn.addEventListener('click', function () {
+      var done = function () {
+        btn.classList.add('is-copied');
+        btn.setAttribute('aria-label', 'Email address copied');
+        btn.title = 'Copied';
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.setAttribute('aria-label', 'Copy email address');
+          btn.title = 'Copy email address';
+        }, 1500);
+      };
+      var select = function () {
+        var r = document.createRange();
+        r.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(address).then(done, select);
+      } else {
+        select();
+      }
+    });
+  })();
+</script>

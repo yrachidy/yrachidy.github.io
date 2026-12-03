@@ -1,0 +1,10 @@
+title: Yassine Rachidy
+author: Yassine Rachidy
+description: PhD student at UM6P working on LLM safety, alignment, and mechanistic interpretability.
+url: https://yrachidy.github.io
+baseurl: ""
+lang: en
+image: /assets/profile.jpg
+
+plugins:
+  - jekyll-sitemap
